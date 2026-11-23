@@ -287,9 +287,6 @@ alias v=vim
 alias c=cat
 alias sudop='sudo env PATH=$PATH'
 alias guplgst='g upp;g lga -10;g st'
-alias expand-path='printf "%b" "${PATH//:/\\n}"'
-# shellcheck disable=SC2142
-alias dedupe-path='expand-path | awk '\''! s[$0]++{print}'\'' | paste -sd:'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias fk='sudo $(fc -lnr -1)'

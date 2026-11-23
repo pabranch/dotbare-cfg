@@ -89,3 +89,36 @@ append_path() {
 prepend_path() {
 	_add_path prepend "$@"
 }
+
+# Remove legacy aliases before parsing the replacement function definitions.
+unalias expand-path dedupe-path 2>/dev/null || :
+
+# Print a colon-separated PATH-style variable one entry per line.
+# With no argument, uses PATH.
+expand-path() {
+	local __expand_value="${1-${PATH}}"
+	printf '%s\n' "${__expand_value//:/$'\n'}"
+}
+
+# Remove duplicate entries from a colon-separated PATH-style variable,
+# keeping the first occurrence of each. Empty entries are dropped because they
+# mean the current directory is searched. Whitespace-only entries are preserved.
+# With no argument, uses PATH. Prints the result; assign explicitly:
+#   PATH="$(dedupe-path)"
+dedupe-path() {
+	local __dedupe_value="${1-${PATH}}" __dedupe_out='' __dedupe_entry
+	while [ -n "$__dedupe_value" ]; do
+		__dedupe_entry="${__dedupe_value%%:*}"
+		if [[ "$__dedupe_value" == *:* ]]; then
+			__dedupe_value="${__dedupe_value#*:}"
+		else
+			__dedupe_value=''
+		fi
+		[ -n "$__dedupe_entry" ] || continue
+		case ":$__dedupe_out:" in
+		*":$__dedupe_entry:"*) continue ;;
+		esac
+		__dedupe_out="${__dedupe_out:+$__dedupe_out:}$__dedupe_entry"
+	done
+	printf '%s\n' "$__dedupe_out"
+}
