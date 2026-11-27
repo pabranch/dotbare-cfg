@@ -22,6 +22,10 @@ history_filter = [
   "^v ",
 ]
 
+cwd_filter = [
+  "^/home/work/dataannotation",
+]
+
 keymap_mode = "vim-insert"
 
 [keymap_cursor]
