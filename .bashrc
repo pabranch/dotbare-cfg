@@ -210,7 +210,7 @@ _is_command brew || export \
 	PATH="/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:$PATH"
 _is_command brew && eval "$(brew shellenv)"
 if [[ -n $HOMEBREW_PREFIX ]]; then
-  # https://docs.brew.sh/Shell-Completion#configuring-completion-in-bash
+	# https://docs.brew.sh/Shell-Completion#configuring-completion-in-bash
 	if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
 		unset BASH_COMPLETION_VERSINFO # ensures the HB completions are used
 		source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
@@ -221,6 +221,11 @@ if [[ -n $HOMEBREW_PREFIX ]]; then
 	fi
 	# only update once every 24 hours
 	export HOMEBREW_AUTO_UPDATE_SECS=86400
+	# Keep Homebrew's vendored Ruby (it bundles Fiddle, needed for the Landlock
+	# sandbox). Without this, `brew cleanup` deletes it because the Cellar ruby on
+	# PATH counts as a valid system ruby.
+	# See https://github.com/Homebrew/brew/issues/24509
+	export HOMEBREW_FORCE_VENDOR_RUBY=1
 fi
 
 # Create `outdated` alias for any package managers
