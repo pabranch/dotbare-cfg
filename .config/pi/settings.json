@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "defaultProvider": "openrouter",
   "defaultModel": "openrouter/auto",
@@ -10,24 +10,27 @@
   "steeringMode": "one-at-a-time",
   "transport": "auto",
   "collapseChangelog": true,
-  "showCacheMissNotices": false,
   "doubleEscapeAction": "tree",
   "treeFilterMode": "no-tools",
   "hideThinkingBlock": true,
   "fullscreenExitOutput": "transcript",
   "enabledModels": [
-    "google/gemini-3.1-flash-lite",
-    "google/gemini-3.5-flash",
-    "google/gemma-4-26b-a4b-it",
-    "google/gemma-4-31b-it",
-    "google/gemini-2.5-flash",
-    "google/gemini-2.5-flash-lite",
-    "google/gemini-flash-latest",
-    "google/gemini-flash-lite-latest",
+    "openrouter/google/gemini-3.1-flash-lite",
+    "openrouter/google/gemini-3.5-flash",
+    "openrouter/google/gemma-4-26b-a4b-it",
+    "openrouter/google/gemma-4-31b-it",
+    "openrouter/google/gemini-2.5-flash-lite",
+    "openrouter/~google/gemini-flash-latest",
     "openrouter/openrouter/auto",
     "openrouter/openrouter/free"
   ],
   "extensions": [
     "~/.agents/pi/extensions"
-  ]
+  ],
+  "notices": {
+    "cacheMisses": false,
+    "cacheWarming": false,
+    "compactionCosts": false,
+    "reasoningDrops": false
+  }
 }
