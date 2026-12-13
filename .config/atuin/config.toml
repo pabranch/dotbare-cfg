@@ -23,6 +23,8 @@ history_filter = [
 ]
 
 keymap_mode = "vim-insert"
+search_mode = "daemon-fuzzy"
+bind_up_arrow = false
 
 [keymap_cursor]
 vim_insert = "blink-bar"

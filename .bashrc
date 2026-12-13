@@ -228,7 +228,7 @@ if _is_command atuin; then
 			fi
 		fi
 	fi
-	eval "$(atuin init bash --disable-up-arrow)"
+	eval "$(atuin init bash)"
 fi
 
 # prompt config - must come before zoxide
@@ -253,8 +253,7 @@ if [[ -x "$HOME/.local/bin/mise" ]]; then
 	export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# git-bash chokes on paths with mise activate
-if [[ $platform != "msys" ]] && _is_command mise; then
+if _is_command mise; then
 	eval "$(mise activate bash)"
 fi
 
