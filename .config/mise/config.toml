@@ -1,0 +1,20 @@
+[tools]
+age = "latest"
+fnox = "latest"
+node = "lts"
+pi = "latest"
+tuios = "latest"
+
+[env]
+GOPATH = "{{xdg_data_home}}/go"
+GOMODCACHE = "{{xdg_cache_home}}/go/pkg/mod"
+
+[settings]
+experimental = true
+
+[settings.github]
+# Reuse the gh CLI's stored token instead of a plaintext PAT
+gh_cli_tokens = true
+
+[settings.self_update]
+auto = true
