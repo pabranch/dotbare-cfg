@@ -1,13 +1,13 @@
 {
   "mcpServers": {
     "atuin": {
-      "command": "/home/linuxbrew/.linuxbrew/bin/atuin",
+      "command": "atuin",
       "args": [
         "mcp"
       ]
     },
     "tuios": {
-      "command": "/home/linuxbrew/.linuxbrew/bin/tuios",
+      "command": "tuios",
       "args": [
         "mcp"
       ]

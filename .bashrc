@@ -287,6 +287,7 @@ alias v=vim
 alias c=cat
 alias sudop='sudo env PATH=$PATH'
 alias guplgst='g upp;g lga -10;g st'
+alias cfguplgst='cfg upp;g lga -10;g st'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias fk='sudo $(fc -lnr -1)'
