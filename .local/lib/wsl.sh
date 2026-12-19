@@ -2,7 +2,7 @@
 # shellcheck disable=SC2016 # no expression expansion in single-quotes
 # library - source only
 
-alias powershell='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe'
+alias powershell='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile'
 
 get-winenv() {
 	if command -v wslpath >/dev/null; then
