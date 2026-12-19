@@ -167,7 +167,24 @@ fi
 
 # cuz lazy/typos
 g() {
-	if ([[ $* != *"-C"* && $* != *" clone "* ]] &&
+	local arg subcommand='' skip_option_value=''
+	# Find the Git subcommand, skipping global options and their values.
+	for arg in "$@"; do
+		if [[ -n $skip_option_value ]]; then
+			skip_option_value=
+			continue
+		fi
+		case $arg in
+		-c | --config-env | --git-dir | --work-tree | --namespace) skip_option_value=1 ;;
+		-*) ;;
+		*)
+			subcommand=$arg
+			break
+			;;
+		esac
+	done
+
+	if ([[ $* != *"-C"* && $subcommand != clone ]] &&
 		! git rev-parse --git-dir &>/dev/null &&
 		_is_command cfg); then
 		[[ $PWD != "$HOME" ]] && echo "  -- not git repo; using cfg instead --" >&2
