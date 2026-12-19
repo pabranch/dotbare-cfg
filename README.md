@@ -6,6 +6,35 @@ a place to put general notes.
 
 The [initial setup](#initial-setup) is found at the bottom of these instructions.
 
+## Home directories
+
+These directories and directory links are present on this machine; some are
+platform- or tool-specific.
+
+### Everyday directories
+
+- `~/dev/` — development work, including source checkouts, experiments, and
+  project-specific overlays. It replaces the narrower name `~/projects/`.
+- `~/bin/` — convenience link to the canonical `~/.local/bin/` for personal
+  executables.
+- `~/downloads/` — WSL link to the Windows Downloads directory.
+- `~/win-home/` — WSL link to my Windows home directory.
+
+### Hidden directories
+
+- `~/.agents/` — shared agent instructions, preferences, and skills.
+- `~/.atuin/` — Atuin logs; its main data lives in `~/.local/share/atuin/`.
+- `~/.cache/` — application caches.
+- `~/.cfg/` — bare Git repository for the home-directory dotfiles worktree.
+- `~/.config/` — application and shell configuration, including dotfiles setup.
+- `~/.homebrew/` — user-specific Homebrew state.
+- `~/.local/` — user executables, libraries, application data, and state.
+- `~/.ssh/` — SSH configuration, keys, and known hosts.
+- `~/.tmux/` — additional tmux plugin files; the configured plugin manager
+  uses `~/.local/share/tmux/plugins/`.
+- `~/.vim/` — Vim runtime files and packages; additional packages live in
+  `~/.local/share/vim/`.
+
 ## Style guidelines
 
 - Use objective categories when creating directory structures. Things like date,
