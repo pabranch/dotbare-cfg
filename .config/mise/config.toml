@@ -3,6 +3,7 @@ age = "latest"
 fnox = "latest"
 node = "lts"
 pi = "latest"
+python = "latest"
 
 [env]
 GOPATH = "{{xdg_data_home}}/go"
@@ -17,3 +18,6 @@ gh_cli_tokens = true
 
 [settings.self_update]
 auto = true
+
+[settings.python]
+compile = false
