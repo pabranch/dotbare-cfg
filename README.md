@@ -35,6 +35,19 @@ platform- or tool-specific.
 - `~/.vim/` — Vim runtime files and packages; additional packages live in
   `~/.local/share/vim/`.
 
+## Package management
+
+Choose by version needs, not by whether a tool is used for development:
+
+- **Homebrew** when the current packaged release is the default everywhere. That includes `bat`, `shfmt`, and `shellcheck`: shell scripting is a general-purpose task.
+- **mise** when versions may differ by project. Use a moving default such as `latest` or `lts` for global tools, and pin versions in project `mise.toml` files when the project needs reproducibility.
+
+Use a version-controlled `Brewfile` to record intentional Homebrew installs and explain exceptions. The `brewed` alias shows formulae installed on request and casks; use it to check what's installed, not to remember why. On Linuxbrew, keep GCC installed on request because some bottles need its runtime even though they don't declare it as a dependency. mise still selects the GCC compiler on `PATH`.
+
+```ruby
+brew "gcc" if OS.linux? # Runtime for bat and other Linuxbrew bottles; mise selects my compiler.
+```
+
 ## Style guidelines
 
 - Use objective categories when creating directory structures. Things like date,
