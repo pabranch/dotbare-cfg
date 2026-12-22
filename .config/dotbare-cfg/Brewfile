@@ -1,0 +1,58 @@
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@4"
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin"
+# Programmable completion for Bash 4.2+
+brew "bash-completion@2"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Create and view interactive cheat sheets for *nix commands
+brew "cheat"
+# Get a file from an HTTP, HTTPS or FTP server
+brew "curl"
+# Convert text between DOS, UNIX, and Mac formats
+brew "dos2unix"
+# Maintain consistent coding style between multiple editors
+brew "editorconfig"
+# Modern, maintained replacement for ls
+brew "eza"
+# Like neofetch, but much faster because written mostly in C
+brew "fastfetch"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU compiler collection
+brew "gcc" if OS.linux? # Runtime for bat and other Linuxbrew bottles; mise selects my compiler.
+# Distributed revision control system
+brew "git"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Render markdown on the CLI
+brew "glow"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Shortcut for the 'ps aux | grep' idiom
+brew "psgrep"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Utility that provides fast incremental file transfer
+brew "rsync"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
+# Autoformat shell script source code
+brew "shfmt"
+# Official tldr client written in Rust
+brew "tlrc"
+# Terminal multiplexer
+brew "tmux"
+# Vi 'workalike' with many additional features
+brew "vim"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
