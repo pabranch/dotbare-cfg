@@ -3,7 +3,6 @@ age = "latest"
 fnox = "latest"
 node = "lts"
 pi = "latest"
-tuios = "latest"
 
 [env]
 GOPATH = "{{xdg_data_home}}/go"
