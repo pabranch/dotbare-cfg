@@ -48,6 +48,8 @@ brew "shfmt"
 brew "tlrc"
 # Terminal multiplexer
 brew "tmux"
+# Terminal UI OS (Terminal Multiplexer)
+brew "tuios"
 # Vi 'workalike' with many additional features
 brew "vim"
 # Blazing fast terminal file manager written in Rust, based on async I/O
