@@ -1,8 +1,8 @@
 {
   "lastChangelogVersion": "1.11.0",
   "theme": "dark",
-  "defaultProvider": "openrouter",
-  "defaultModel": "openrouter/auto",
+  "defaultProvider": "opencode",
+  "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "medium",
   "defaultTools": [
     "+codemode"
@@ -14,16 +14,7 @@
   "treeFilterMode": "no-tools",
   "hideThinkingBlock": true,
   "fullscreenExitOutput": "transcript",
-  "enabledModels": [
-    "openrouter/google/gemini-3.1-flash-lite",
-    "openrouter/google/gemini-3.5-flash",
-    "openrouter/google/gemma-4-26b-a4b-it",
-    "openrouter/google/gemma-4-31b-it",
-    "openrouter/google/gemini-2.5-flash-lite",
-    "openrouter/~google/gemini-flash-latest",
-    "openrouter/openrouter/auto",
-    "openrouter/openrouter/free"
-  ],
+  "enabledModels": [],
   "extensions": [
     "~/.agents/pi/extensions"
   ],
