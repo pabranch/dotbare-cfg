@@ -2,12 +2,12 @@
 # shellcheck disable=SC2016 # no expression expansion in single-quotes
 # library - source only
 
-alias powershell='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile'
+powershell='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile'
 
 get-winenv() {
 	if command -v wslpath >/dev/null; then
-		WINUSER=$(powershell -Command 'echo $env:USERNAME' | tr -d '\r')
-		WINHOME=$(wslpath "$(powershell -Command 'echo $env:USERPROFILE' | tr -d '\r')")
+		WINUSER=$("$powershell" -Command 'echo $env:USERNAME' | tr -d '\r')
+		WINHOME=$(wslpath "$("$powershell" -Command 'echo $env:USERPROFILE' | tr -d '\r')")
 		export WINUSER WINHOME
 	else
 		echo "No wslpath command found"
@@ -20,9 +20,9 @@ alias wsl='/mnt/c/windows/system32/wsl.exe'
 alias chrome='/mnt/c/Program\ Files/Google/Chrome/Application/chrome.exe'
 
 wsl-reboot() {
-	# shellcheck disable=2207
-	local distros=(
-		$(wsl -l -q --running | iconv -f UTF-16LE -t UTF-8 | tr -d '\r' | tr -d '\r')
+	local distros=()
+	mapfile -t distros < <(
+		wsl -l -q --running | iconv -f UTF-16LE -t UTF-8 | tr -d '\r'
 	)
 	if [ ${#distros[@]} -eq 1 ]; then
 		# Reboot the only running distro
@@ -44,3 +44,17 @@ wsl-reboot() {
 		echo "No running WSL distros found."
 	fi
 }
+
+# Copy stdin to the Windows clipboard
+cbcopy() {
+	/mnt/c/Windows/System32/clip.exe
+}
+
+# Print the Windows clipboard contents w/ only newline EOL
+cbpaste() {
+	"$powershell" -Command 'Get-Clipboard -Raw' | sed 's/\r$//'
+}
+
+# cuz Mac muscle memory
+alias pbcopy='cbcopy'
+alias pbpaste='cbpaste'
