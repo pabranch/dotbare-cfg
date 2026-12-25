@@ -2,12 +2,12 @@
 # shellcheck disable=SC2016 # no expression expansion in single-quotes
 # library - source only
 
-powershell='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile'
+powershell=(/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile)
 
 get-winenv() {
 	if command -v wslpath >/dev/null; then
-		WINUSER=$("$powershell" -Command 'echo $env:USERNAME' | tr -d '\r')
-		WINHOME=$(wslpath "$("$powershell" -Command 'echo $env:USERPROFILE' | tr -d '\r')")
+		WINUSER=$("${powershell[@]}" -Command 'echo $env:USERNAME' | tr -d '\r')
+		WINHOME=$(wslpath "$("${powershell[@]}" -Command 'echo $env:USERPROFILE' | tr -d '\r')")
 		export WINUSER WINHOME
 	else
 		echo "No wslpath command found"
@@ -52,7 +52,7 @@ cbcopy() {
 
 # Print the Windows clipboard contents w/ only newline EOL
 cbpaste() {
-	"$powershell" -Command 'Get-Clipboard -Raw' | sed 's/\r$//'
+	"${powershell[@]}" -Command 'Get-Clipboard -Raw' | sed 's/\r$//'
 }
 
 # cuz Mac muscle memory
