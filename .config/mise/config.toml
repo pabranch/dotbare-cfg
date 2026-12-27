@@ -11,6 +11,8 @@ GOMODCACHE = "{{xdg_cache_home}}/go/pkg/mod"
 
 [settings]
 experimental = true
+tool_update.global_auto = "12h"
+tool_update.self_update_first = true
 
 [settings.github]
 # Reuse the gh CLI's stored token instead of a plaintext PAT
