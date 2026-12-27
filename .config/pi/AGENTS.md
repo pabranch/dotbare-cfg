@@ -1,2 +1,3 @@
 # Global configuration
-read $HOME/.agents/AGENTS.md
+
+Read before acting: `~/.agents/AGENTS.md`, `~/.agents/PERRY.md`, and `~/.agents/pi/AGENTS.md`.
