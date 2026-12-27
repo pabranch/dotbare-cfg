@@ -1,9 +1,10 @@
 {
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
   "lastChangelogVersion": "1.12.0",
   "theme": "dark",
   "defaultProvider": "opencode",
   "defaultModel": "deepseek-v4.1-flash",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "low",
   "defaultTools": [
     "+codemode"
   ],
@@ -17,6 +18,9 @@
   "enabledModels": [],
   "extensions": [
     "~/.agents/pi/extensions"
+  ],
+  "skills": [
+    "~/.agents/pi/skills"
   ],
   "notices": {
     "cacheMisses": false,
