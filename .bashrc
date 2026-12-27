@@ -287,6 +287,11 @@ if _is_command wslpath; then
 	_source_if_exists "$HOME/.local/lib/wsl.sh"
 fi
 
+if _is_command eza; then
+	alias ls='eza'
+	alias tree='eza -T'
+fi
+
 if _is_command atuin; then
 	# fzf and Atuin both want Ctrl-R; keep Atuin's, disable fzf's
 	bind -r '\C-r'
