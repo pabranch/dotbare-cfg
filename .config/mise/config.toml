@@ -16,8 +16,8 @@ experimental = true
 # Reuse the gh CLI's stored token instead of a plaintext PAT
 gh_cli_tokens = true
 
-[settings.self_update]
-auto = true
-
 [settings.python]
 compile = false
+
+[settings.self_update]
+auto = true
