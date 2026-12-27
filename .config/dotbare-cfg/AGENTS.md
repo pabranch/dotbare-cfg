@@ -35,10 +35,8 @@ General agent instructions live in `$HOME/.agents/AGENTS.md`; personal working d
 - Prefix followed by `Ctrl-h/j/k/l` explicitly sends the corresponding key to the active application, providing an escape hatch for applications that need to receive it directly.
 
 ## Branch and Push Workflow
-- Default to working on `main`; assume changes are cross-platform unless Perry explicitly identifies them as macOS-specific.
-- Put macOS-specific changes on `macos`, which must remain rebased onto `origin/main`.
-- After pushing an update to `origin/main`, rebase `macos` onto the updated `main` and push it with `--force-with-lease` so `origin/macos` remains current.
-- Follow the global push policy in `$HOME/.agents/PERRY.md`: never push until Perry explicitly asks.
+- Default to working on `main`; assume changes are cross-platform unless Perry explicitly identifies them as OS-specific (then follow Platform Separation above or ask before branching).
+- Follow the global push policy in `$HOME/.agents/AGENTS.md`.
 - Pushing to `local` (`~/.cfg`) updates refs only; it does not update the bare repo's index or the `$HOME` worktree. After pushing, run `cfg checkout main -- .` in `$HOME` (or `cfg checkout main -- <paths>` for specific files) so `$HOME` files match the pushed commit. Plain `cfg checkout main` is a no-op when already on `main`.
 
 ## Shell Quality Standards
