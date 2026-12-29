@@ -1,14 +1,18 @@
 aria2
 aspell
+atuin
 bash-completion@2
 bat
 btop
 cheat
+curl
 eza
 fastfetch
 fd
 fzf
+git
 git-delta
+glances
 glow
 gnupg
 iftop
@@ -24,6 +28,8 @@ shfmt
 starship
 tlrc
 tmux
+try-rs
+tuios
 vim
 yazi
 yq
